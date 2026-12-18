@@ -1,0 +1,21 @@
+[project]
+name = "aiir-platform-backend"
+version = "0.6.0"
+description = "Minimal Agentic Identity Incident Response Platform backend"
+requires-python = ">=3.11,<3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# B008: FastAPI's `Depends(...)` in defaults is the framework idiom. E501: long literal strings/messages.
+ignore = ["B008", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E731", "B023"]

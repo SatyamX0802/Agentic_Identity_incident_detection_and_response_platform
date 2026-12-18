@@ -1,0 +1,22 @@
+{
+  "_comment": "Privilege rules used when the tenant does not say. Directory roles: the tenant's isPrivileged flag wins; these names count only when it is null. Azure roles: a role is privileged when its definition's actions (minus notActions) cover one of these operations. Application permissions: Microsoft does not flag these, so this list decides.",
+  "directory_roles_when_unflagged": [
+    "Global Administrator", "Privileged Role Administrator", "Privileged Authentication Administrator",
+    "Security Administrator", "Application Administrator", "Cloud Application Administrator", "User Administrator",
+    "Authentication Administrator", "Conditional Access Administrator", "Hybrid Identity Administrator",
+    "Exchange Administrator", "SharePoint Administrator", "Intune Administrator", "Groups Administrator"
+  ],
+  "azure_privileged_operations": [
+    "Microsoft.Authorization/roleAssignments/write",
+    "Microsoft.Resources/subscriptions/resourceGroups/write"
+  ],
+  "azure_roles_when_definition_unread": [
+    "Owner", "Contributor", "User Access Administrator", "Role Based Access Control Administrator"
+  ],
+  "high_impact_app_permissions": [
+    "Directory.ReadWrite.All", "RoleManagement.ReadWrite.Directory", "AppRoleAssignment.ReadWrite.All",
+    "Application.ReadWrite.All", "User.ReadWrite.All", "Group.ReadWrite.All", "Mail.ReadWrite", "Mail.Send",
+    "Files.ReadWrite.All", "Sites.FullControl.All", "Sites.ReadWrite.All", "Policy.ReadWrite.ConditionalAccess",
+    "UserAuthenticationMethod.ReadWrite.All"
+  ]
+}

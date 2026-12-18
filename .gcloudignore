@@ -1,0 +1,10 @@
+# Files never uploaded to Cloud Build (gcloud builds submit). Secrets stay in Secret Manager only.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*credentials*.json
+*service-account*.json
+.git/
+#!include:.gitignore

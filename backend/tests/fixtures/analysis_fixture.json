@@ -1,0 +1,65 @@
+{
+  "_note": "TEST FIXTURE: invented values for automated tests only. Never shown as production data.",
+  "permissions": [
+    {"principal": "alice@contoso.com",
+     "verified": [
+       {"kind": "directory_role", "name": "Global Administrator", "scope": "/", "privileged": true, "via": null, "evidence_id": "ev_role"},
+       {"kind": "azure_role", "name": "Owner", "scope": "/subscriptions/s", "privileged": true, "via": "Finance admins", "evidence_id": "ev_rbac"}],
+     "potential": [
+       {"kind": "eligible_directory_role", "name": "Security Administrator", "scope": "/", "privileged": true, "via": null, "evidence_id": "ev_elig"}],
+     "unknown": ["Deny assignments and resource-level restrictions are not read."]}
+  ],
+  "persistence": [
+    {"category": "auth_method", "operation": "Admin registered security info", "time": "2026-12-15T09:02:00+00:00",
+     "initiated_by": "helpdesk@contoso.com", "targets": ["alice@contoso.com"], "status": "unreviewed", "evidence_ids": ["ev_audit"]}
+  ],
+  "non_human": [
+    {"principal": "sp-1", "display_name": "Payroll sync", "identity_kind": "application", "multi_tenant": false, "owners": [],
+     "high_impact_permissions": ["Directory.ReadWrite.All"], "credentials": {"total": 2, "expired": 1, "long_lived": 1, "added_since": 1},
+     "findings": ["No owners recorded.", "High-impact application permissions: Directory.ReadWrite.All."], "evidence_ids": ["ev_sp"]}
+  ],
+  "attack_paths": [
+    {"source": "user:alice@contoso.com", "target": "azure_scope:/subscriptions/s", "potential": false,
+     "statement": "Potential path: shows reachable access, not an executed attack.",
+     "steps": [
+       {"from": "user:alice@contoso.com", "to": "group:Finance admins", "kind": "member_of", "detail": null, "evidence_id": "ev_groups"},
+       {"from": "group:Finance admins", "to": "azure_scope:/subscriptions/s", "kind": "azure_role", "detail": "Owner", "evidence_id": "ev_rbac"}]},
+    {"source": "user:alice@contoso.com", "target": "directory_role:Security Administrator", "potential": true,
+     "statement": "Potential path: shows reachable access, not an executed attack.",
+     "steps": [
+       {"from": "user:alice@contoso.com", "to": "directory_role:Security Administrator", "kind": "eligible_for", "detail": null, "evidence_id": "ev_elig"}]}
+  ],
+  "behavior": [
+    {"user": "alice@contoso.com", "baseline_signins": 212, "status": "compared", "new_countries": ["NL"], "new_apps": ["Azure Portal"],
+     "unusual_hours": [3], "evidence_ids": ["ev_base", "ev_signin"]}
+  ],
+  "blast_levels": {
+    "confirmed": [{"entity": "alice@contoso.com", "reason": "A sign-in rated high risk succeeded.", "evidence_ids": ["ev_signin"]}],
+    "observed": [{"entity": "Azure Portal", "reason": "Signed in to by an incident identity.", "evidence_ids": ["ev_signin"]}],
+    "potentially_exposed": [{"entity": "/subscriptions/s", "reason": "Reachable through 2 verified step(s).", "evidence_ids": ["ev_groups", "ev_rbac"]}],
+    "unknown": [{"entity": "microsoft_defender:device_alert", "reason": "Defender is NOT CONFIGURED.", "evidence_ids": ["ev_gap"]}],
+    "remediation_dependencies": [{"entity": "sp-1", "reason": "Owned by alice@contoso.com; disabling or resetting that user affects who can manage it.", "evidence_ids": ["ev_sp"]}]
+  },
+  "graph": {
+    "nodes": [
+      {"id": "user:alice@contoso.com", "type": "user", "label": "alice@contoso.com", "critical": false},
+      {"id": "group:Finance admins", "type": "group", "label": "Finance admins", "critical": false},
+      {"id": "azure_scope:/subscriptions/s", "type": "azure_scope", "label": "/subscriptions/s", "critical": true},
+      {"id": "directory_role:Security Administrator", "type": "directory_role", "label": "Security Administrator", "critical": true}],
+    "edges": [
+      {"from": "user:alice@contoso.com", "to": "group:Finance admins", "kind": "member_of", "detail": null, "evidence_id": "ev_groups", "potential": false},
+      {"from": "group:Finance admins", "to": "azure_scope:/subscriptions/s", "kind": "azure_role", "detail": "Owner", "evidence_id": "ev_rbac", "potential": false},
+      {"from": "user:alice@contoso.com", "to": "directory_role:Security Administrator", "kind": "eligible_for", "detail": null, "evidence_id": "ev_elig", "potential": true}]
+  },
+  "timeline": [
+    {"time": "2026-12-15T09:00:00+00:00", "domain": "authentication", "summary": "Sign-in succeeded: alice@contoso.com from 8.8.8.8 to Azure Portal", "evidence_ids": ["ev_signin"], "duplicate_of": null},
+    {"time": "2026-12-15T09:02:00+00:00", "domain": "identity_change", "summary": "Admin registered security info (success)", "evidence_ids": ["ev_audit"], "duplicate_of": null}
+  ],
+  "threat_intel": [
+    {"ip": "8.8.8.8", "gti": {"verdict": "VERDICT_SUSPICIOUS", "threat_score": 40}, "abuseipdb": null,
+     "network": {"asn": "AS15169", "as_name": "Google LLC", "country": "United States"}, "unavailable": ["abuseipdb_ip_check"],
+     "status": "suspicious", "evidence_ids": ["ev_gti", "ev_ipinfo"]}
+  ],
+  "follow_up": {"rounds": 1, "history": [{"investigation_id": "inv_1", "requested": ["user_changes_30d", "risk_history_90d"],
+    "checks_run": ["user_changes_30d"], "skipped": [{"check": "risk_history_90d", "reason": "budget"}], "queries": 12, "records": 4}]}
+}
